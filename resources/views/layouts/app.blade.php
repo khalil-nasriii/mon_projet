@@ -14,23 +14,38 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+    <body class="font-sans antialiased text-slate-900" x-data="{ sidebarOpen: true }">
+        <div class="flex min-h-screen bg-slate-50 overflow-hidden">
+            <!-- Sidebar -->
+            <div :class="sidebarOpen ? 'w-72' : 'w-0 -ml-72 md:ml-0 md:w-20'" class="transition-all duration-300 ease-in-out relative z-50">
+                @include('layouts.sidebar')
+            </div>
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
+            <!-- Main Content Area -->
+            <div class="flex-1 flex flex-col min-h-screen overflow-y-auto">
+                <!-- Navigation (Top Bar) -->
+                <header x-show="!sidebarOpen" x-transition class="bg-slate-900 sticky top-0 z-40 border-b border-slate-800">
+                    <div class="flex items-center h-16 px-4">
+                        <div class="flex-1">
+                            @include('layouts.navigation')
+                        </div>
                     </div>
                 </header>
-            @endisset
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+                <!-- Page Heading -->
+                @isset($header)
+                    <header class="bg-white shadow">
+                        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                            {{ $header }}
+                        </div>
+                    </header>
+                @endisset
+
+                <!-- Page Content -->
+                <main class="p-6">
+                    {{ $slot }}
+                </main>
+            </div>
         </div>
     </body>
 </html>
