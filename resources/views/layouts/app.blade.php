@@ -47,5 +47,6 @@
                 </main>
             </div>
         </div>
-    </body>
+    @include('components.chatbot')
+</body>
 </html>
